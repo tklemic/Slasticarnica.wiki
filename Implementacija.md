@@ -35,21 +35,38 @@ CREATE TABLE racun ( id SERIAL PRIMARY KEY, datum_racuna DATE, zaposle- nik_id i
 ## Kreiranje vanjskih ključeva
 Nakon kreiranja tablica, bilo je potrebno kreirati vanjske ključeve, a to je odrađeno na idući način:
 ALTER TABLE proizvodi ADD CONSTRAINT kata_pro_vrs_pro_fk FOREIGN KEY ( vrsta_proizvoda_id ) REFERENCES vrsta_proizvoda ( id );
+
 ALTER TABLE kontakt ADD CONSTRAINT kontakt_vrsta_kontakta_fk FOREIGN KEY ( vrsta_kontakta_id ) REFERENCES vrsta_kontakta ( id );
+
 ALTER TABLE poslovni_partner_kontakt ADD CONSTRAINT pos_par_kon_kon_fk FO- REIGN KEY ( kontakt_id ) REFERENCES kontakt ( id );
+
 ALTER TABLE poslovni_partner_kontakt ADD CONSTRAINT p_p_kon_p_p_fk FORE- IGN KEY ( poslovni_partner_id ) REFERENCES poslovni_partner ( id );
+
 ALTER TABLE poslovni_partner ADD CONSTRAINT p_p_v_p_p_fk FOREIGN KEY ( vrsta_poslovnog_partnera_id ) REFERENCES vrsta_poslovnog_partnera ( id );
+
 ALTER TABLE proizvodi_sastojci ADD CONSTRAINT s_kat_pro_fk FOREIGN KEY ( proizvodi_id ) REFERENCES proizvodi ( id );
+
 ALTER TABLE proizvodi_sastojci ADD CONSTRAINT pro_sastojci_fk FOREIGN KEY ( sastojci_id ) REFERENCES sastojci ( id );
+
 ALTER TABLE skladiste ADD CONSTRAINT s_katalog_proizvoda_fk FOREIGN KEY ( proizvod_id ) REFERENCES proizvodi ( id );
+
 ALTER TABLE skladiste ADD CONSTRAINT s_sastojci_fk FOREIGN KEY ( sastojci_id ) REFERENCES sastojci ( id );
+
 ALTER TABLE zaposlenik_kontakt ADD CONSTRAINT table_3_zaposlenik_fk FORE- IGN KEY ( zaposlenik_id ) REFERENCES zaposlenik ( id );
+
 ALTER TABLE zaposlenik_kontakt ADD CONSTRAINT zaposlenik_kontakt_kontakt_fk FOREIGN KEY ( kontakt_id ) REFERENCES kontakt ( id );
+
 ALTER TABLE zaposlenik ADD CONSTRAINT z_v_z_fk FOREIGN KEY ( vrsta_zaposlenja_id ) REFERENCES vrsta_zaposlenika ( id );
+
 ALTER TABLE racun ADD CONSTRAINT racun_zaposlenik_fk FOREIGN KEY ( za- poslenik_id ) REFERENCES zaposlenik ( id );
+
 ALTER TABLE racun ADD CONSTRAINT racun_pp_fk FOREIGN KEY ( poslovni_partner_id ) REFERENCES poslovni_partner ( id );
+
 ALTER TABLE racun ADD CONSTRAINT racun_proizvod_fk FOREIGN KEY ( pro- izvod_id ) REFERENCES proizvodi ( id );
+
 ALTER TABLE narudzba ADD CONSTRAINT narudzba_zaposlenik_fk FOREIGN KEY ( zaposlenik_id ) REFERENCES zaposlenik ( id );
+
 ALTER TABLE narudzba ADD CONSTRAINT narudzba_pp_fk FOREIGN KEY ( pos- lovni_partner_id ) REFERENCES poslovni_partner ( id );
+
 ALTER TABLE narudzba ADD CONSTRAINT narudzba_proizvod_fk FOREIGN KEY ( sastojak_id ) REFERENCES sastojci ( id );
 
