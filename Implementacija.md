@@ -3,19 +3,33 @@ U ovom poglavlju objašnjen je redoslijed i način na koji se implementirala, ka
 # Kreiranje tablica
 Prije kreiranja pogleda i okidača, prvo je bilo potrebno kreirati tablice. To je učinjeno pomoću programa pgAdmin na kojem je kreiran server zajedno s pripadajućom bazom podataka. Kreiranje je učinjeno na slijedeći način:
 CREATE TABLE kontakt ( id SERIAL PRIMARY KEY, vrsta_kontakta_id int NOT NULL, vrijednost varchar(255) );
+
 CREATE TABLE poslovni_partner ( id SERIAL PRIMARY KEY, vrsta_poslovnog_partnera_id int NOT NULL, naziv varchar(255), oib varchar(20), adresa varchar(255));
+
 CREATE TABLE poslovni_partner_kontakt ( id SERIAL PRIMARY KEY poslovni_partner_id int NOT NULL, kontakt_id int NOT NULL );
+
 CREATE TABLE proizvodi ( id SERIAL PRIMARY KEY, naziv_proizvoda varchar(255), vrsta_proizvoda_id int NOT NULL, cijena decimal NOT NULL );
+
 CREATE TABLE proizvodi_sastojci ( id SERIAL PRIMARY KEY, proizvodi_id int NOT NULL, sastojci_id int NOT NULL, kolicˇina decimal NOT NULL );
+
 CREATE TABLE sastojci ( id SERIAL PRIMARY KEY, naziv varchar(255) NOT NULL, mjerna_jedinica varchar(255) NOT NULL, cijena decimal );
+
 CREATE TABLE skladiste ( id SERIAL PRIMARY KEY, kolicina decimal, rok_trajanja DATE, proizvod_id int, sastojci_id int );
+
 CREATE TABLE vrsta_kontakta ( id SERIAL PRIMARY KEY, naziv varchar(255) );
+
 CREATE TABLE vrsta_poslovnog_partnera ( id SERIAL PRIMARY KEY naziv varc- har(255) );
+
 CREATE TABLE vrsta_proizvoda ( id SERIAL PRIMARY KEY CONSTRAINT vrsta_proizvoda_id NOT NULL, naziv varchar(255) );
+
 CREATE TABLE vrsta_zaposlenika ( id SERIAL PRIMARY KEY, naziv varchar(255) );
+
 CREATE TABLE zaposlenik ( id SERIAL PRIMARY KEY, ime varchar(255), prezime varchar(255), oib varchar(20), vrsta_zaposlenja_id int NOT NULL, datum_zaposlenja DATE );
+
 CREATE TABLE zaposlenik_kontakt ( id SERIAL PRIMARY KEY, zaposlenik_id int NOT NULL, kontakt_id int NOT NULL );
+
 CREATE TABLE narudzba ( id SERIAL PRIMARY KEY, datum_narudzbe DATE, za- poslenik_id int NOT NULL, poslovni_partner_id int, sastojak_id int NOT NULL, kolicina int NOT NULL );
+
 CREATE TABLE racun ( id SERIAL PRIMARY KEY, datum_racuna DATE, zaposle- nik_id int NOT NULL, poslovni_partner_id int, proizvod_id int NOT NULL, kolicina int NOT NULL);
 
 ## Kreiranje vanjskih ključeva
